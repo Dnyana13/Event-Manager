@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home • Event Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+        .stat{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;
+              box-shadow:0 8px 20px rgba(0,0,0,.06);text-align:center}
+        .stat .num{font-size:30px;font-weight:800}
+        .quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+        .upcoming{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+        .badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;background:#eef2ff}
+    </style>
+</head>
+<body>
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<section class="section">
+    <div class="container">
+        <h2>Welcome! Let's Make Occasion Unforgettable.</h2>
+        
+
+        <!-- Quick Actions -->
+        <div class="quick">
+           
+            <a class="btn" th:href="@{/events}">Browse All Events</a>
+            <form th:action="@{/events/search}" method="get" class="search" style="margin-left:auto">
+                <input type="text" name="keyword" placeholder="Search events by title">
+                <button class="btn" type="submit">Search</button>
+            </form>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats" style="margin-top:16px">
+            <div class="stat">
+                <div class="num" th:text="${totalEvents}">0</div>
+                <div class="meta">Total Events</div>
+            </div>
+            <div class="stat">
+                <div class="num" th:text="${upcomingCount}">0</div>
+                <div class="meta">Upcoming</div>
+            </div>
+            <div class="stat">
+                <div class="num" th:text="${openCount}">0</div>
+                <div class="meta">Open for Registration</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Upcoming Events</h2>
+        <div class="upcoming" style="margin-top:12px">
+            <div class="card" th:each="e : ${upcoming}">
+                <div class="pad">
+                    <div class="meta" th:text="${e.date}">2025-01-01</div>
+                    <h3 style="margin:.3rem 0" th:text="${e.title}">Title</h3>
+                    <div class="meta" th:text="${e.venue}">Venue</div>
+                    <div style="margin-top:6px">
+                        <span class="badge" th:text="${e.status}">PLANNED</span>
+                    </div>
+                    <div style="margin-top:10px;display:flex;gap:8px">
+                        <a class="btn" th:href="@{'/events/edit/' + ${e.id}}">Manage</a>
+                        <a class="button" style="background:#6b7280" th:href="@{/events}">View All</a>
+                    </div>
+                </div>
+            </div>
+            <div th:if="${#lists.isEmpty(upcoming)}" class="meta">No upcoming events. Create one now!</div>
+        </div>
+    </div>
+</section>
+
+<div th:replace="fragments/footer :: siteFooter"></div>
+</body>
+</html>

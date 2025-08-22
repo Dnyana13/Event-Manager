@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<div class="container">
+    <h2>Gallery</h2>
+    <p class="meta">Snapshots from our recent events.</p>
+    <div class="gallery" style="margin-top:16px">
+        <img src="/images/conference.jpg" alt="Conference">
+        <img src="/images/music.jpg" alt="Music Night">
+        <img src="/images/workshop.jpg" alt="Workshop">
+        <img src="/images/networking.jpg" alt="Networking">
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: siteFooter"></div>
+</body>
+</html>

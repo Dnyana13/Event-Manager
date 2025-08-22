@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Events • List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<section class="section">
+    <div class="grid cards">
+        <div class="card">
+            <img src="/images/lobby.jpg" alt="Lobby">
+            <div class="pad"><strong>Welcome</strong><div class="meta">Create & manage events</div></div>
+        </div>
+        <div class="card">
+            <img src="/images/conference.jpg" alt="Conference">
+            <div class="pad"><strong>Conferences</strong><div class="meta">Plan and publish</div></div>
+        </div>
+        <div class="card">
+            <img src="/images/music.jpg" alt="Music">
+            <div class="pad"><strong>Concerts</strong><div class="meta">Engage your audience</div></div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="toolbar">
+        <h2>Events</h2>
+        <div class="actions">
+            <form th:action="@{/events/search}" method="get" class="search">
+                <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by title">
+                <button class="btn" type="submit">Search</button>
+            </form>
+            <a class="button" th:href="@{/events/new}">+ Add New Event</a>
+        </div>
+    </div>
+
+    <div style="overflow:auto">
+        <table class="table">
+            <thead>
+            <tr>
+                <th style="width:70px">ID</th>
+                <th>Title</th>
+                <th style="width:140px">Date</th>
+                <th>Venue</th>
+                <th style="width:110px">Capacity</th>
+                <th style="width:120px">Status</th>
+                <th style="width:160px">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="e : ${events}">
+                <td th:text="${e.id}">1</td>
+                <td th:text="${e.title}">Title</td>
+                <td th:text="${e.date}">2025-10-10</td>
+                <td th:text="${e.venue}">Venue</td>
+                <td th:text="${e.capacity}">500</td>
+                <td th:text="${e.status}">OPEN</td>
+                <td>
+                    <a th:href="@{'/events/edit/' + ${e.id}}">Edit</a> &nbsp;|&nbsp;
+                    <a th:href="@{'/events/delete/' + ${e.id}}"
+                       onclick="return confirm('Delete this event?');"
+                       style="color:#ef4444">Delete</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(events)}">
+                <td colspan="7" class="meta">No events found.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: siteFooter"></div>
+</body>
+</html>

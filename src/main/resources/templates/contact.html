@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<div class="section">
+    <div class="contact-hero">
+        <div class="inner">
+            <h2>Get in touch</h2>
+            <p>We would love to help you with registrations, partnerships and sponsorships.</p>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="contact-cards">
+        <div class="contact-card">
+            <h3>Registrations</h3>
+            <p class="meta">Email</p><p>register@events.example</p>
+            <p class="meta">Phone</p><p>+91 9123456789</p>
+        </div>
+        <div class="contact-card">
+            <h3>Partnerships</h3>
+            <p class="meta">Email</p><p>partners@events.example</p>
+            <p class="meta">Phone</p><p>+91 90123 45678</p>
+        </div>
+        <div class="contact-card">
+            <h3>Venue</h3>
+            <p class="meta">Address</p><p>123 Convention Road, Paradise City</p>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: siteFooter"></div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${event.id == null} ? 'Add Event' : 'Edit Event'">Event Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .form-wrap{display:grid; grid-template-columns: 1.1fr .9fr; gap:22px}
+        @media (max-width: 900px){.form-wrap{grid-template-columns: 1fr}}
+        .mood{border-radius:14px; overflow:hidden; box-shadow:0 10px 24px rgba(0,0,0,.12)}
+        .mood img{width:100%; height:100%; object-fit:cover}
+        .error { color:#ef4444; font-size: 13px; margin-top:4px; }
+    </style>
+</head>
+<body>
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<div class="container">
+    <h2 th:text="${event.id == null} ? 'Add New Event' : 'Edit Event'"></h2>
+
+    <div class="form-wrap">
+        <form class="form" th:action="@{/events/save}" th:object="${event}" method="post">
+            <input type="hidden" th:field="*{id}"/>
+
+            <label for="title">Title</label>
+            <input id="title" type="text" th:field="*{title}" placeholder="e.g., Java Summit" required>
+            <div th:if="${#fields.hasErrors('title')}" class="error" th:errors="*{title}"></div>
+
+            <label for="date">Date</label>
+            <input id="date" type="date" th:field="*{date}" required>
+            <div th:if="${#fields.hasErrors('date')}" class="error" th:errors="*{date}"></div>
+
+            <label for="venue">Venue</label>
+            <input id="venue" type="text" th:field="*{venue}" placeholder="City Convention Center" required>
+            <div th:if="${#fields.hasErrors('venue')}" class="error" th:errors="*{venue}"></div>
+
+            <label for="capacity">Capacity</label>
+            <input id="capacity" type="number" min="1" th:field="*{capacity}" required>
+            <div th:if="${#fields.hasErrors('capacity')}" class="error" th:errors="*{capacity}"></div>
+
+            <label for="status">Status</label>
+            <input id="status" type="text" th:field="*{status}" placeholder="PLANNED / OPEN / CLOSED">
+
+            <label for="description">Description</label>
+            <textarea id="description" th:field="*{description}" placeholder="Short description"></textarea>
+
+            <div class="submit">
+                <button class="btn" type="submit">Save</button>
+                <a class="button" style="background:#6b7280" th:href="@{/events}">Cancel</a>
+            </div>
+        </form>
+
+        <div class="mood">
+            <img th:if="${event.status == null or event.status.equalsIgnoreCase('PLANNED')}" src="/images/conference.jpg" alt="Planned">
+            <img th:if="${event.status != null and event.status.equalsIgnoreCase('OPEN')}" src="/images/music.jpg" alt="Open">
+            <img th:if="${event.status != null and event.status.equalsIgnoreCase('CLOSED')}" src="/images/closed.jpg" alt="Closed">
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: siteFooter"></div>
+</body>
+</html>

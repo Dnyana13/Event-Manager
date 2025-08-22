@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Event Manager</title>
+</head>
+<body>
+<div th:fragment="siteHeader">
+    <div class="hero">
+        <div class="inner">
+            <h1>Event Manager</h1>
+            <p>Plan, publish and manage your events effortlessly.</p>
+        </div>
+    </div>
+   <nav class="bar">
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/events}">Events</a>
+    <a th:href="@{/events/new}">Create Event</a>
+    <a th:href="@{/gallery}">Gallery</a>
+    <a th:href="@{/contact}">Contact</a>
+</nav>
+
+</div>
+</body>
+</html>
